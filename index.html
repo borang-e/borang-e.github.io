@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>선생님 소개 | SW·AI 교육</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <style>
+    /* =========================
+       기본 설정
+    ========================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+      color: #263238;
+      min-height: 100vh;
+      overflow-x: hidden;
+
+      /* 교육적인 느낌의 은은한 그라데이션 */
+      background:
+        radial-gradient(
+          circle at 10% 20%,
+          rgba(255, 255, 255, 0.85) 0,
+          rgba(255, 255, 255, 0) 30%
+        ),
+        radial-gradient(
+          circle at 90% 80%,
+          rgba(255, 255, 255, 0.75) 0,
+          rgba(255, 255, 255, 0) 35%
+        ),
+        linear-gradient(
+          135deg,
+          #e8f5f2 0%,
+          #e9f0ff 45%,
+          #f4edff 100%
+        );
+
+      position: relative;
+    }
+
+    /* 배경 장식 */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(2px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 320px;
+      height: 320px;
+      background: rgba(122, 180, 255, 0.13);
+      top: -100px;
+      right: -80px;
+    }
+
+    body::after {
+      width: 280px;
+      height: 280px;
+      background: rgba(166, 126, 255, 0.12);
+      bottom: -100px;
+      left: -80px;
+    }
+
+
+    /* =========================
+       전체 레이아웃
+    ========================== */
+
+    .wrapper {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      min-height: 680px;
+
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 32px;
+
+      box-shadow:
+        0 25px 60px rgba(80, 100, 150, 0.12);
+
+      overflow: hidden;
+    }
+
+
+    /* =========================
+       왼쪽 프로필 영역
+    ========================== */
+
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      padding: 60px 40px;
+
+      background:
+        linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.6),
+          rgba(226, 240, 255, 0.55)
+        );
+
+      position: relative;
+    }
+
+    .profile-section::before {
+      content: "✦";
+      position: absolute;
+      top: 60px;
+      left: 60px;
+      font-size: 28px;
+      color: rgba(89, 130, 200, 0.25);
+    }
+
+    .profile-section::after {
+      content: "✧";
+      position: absolute;
+      bottom: 80px;
+      right: 60px;
+      font-size: 34px;
+      color: rgba(120, 100, 200, 0.2);
+    }
+
+    /* 프로필 이미지 영역 */
+    .profile-image {
+      width: 230px;
+      height: 230px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          145deg,
+          #ffffff,
+          #e8f2ff
+        );
+
+      border: 8px solid rgba(255, 255, 255, 0.75);
+
+      box-shadow:
+        0 20px 40px rgba(80, 120, 180, 0.18);
+
+      font-size: 110px;
+
+      margin-bottom: 28px;
+
+      transition: transform 0.3s ease;
+    }
+
+    .profile-image:hover {
+      transform: translateY(-8px) rotate(2deg);
+    }
+
+    .profile-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #6b7c93;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .profile-name {
+      font-size: 30px;
+      font-weight: 800;
+      color: #263b5c;
+      margin-bottom: 12px;
+    }
+
+    .profile-role {
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #63738a;
+    }
+
+    .profile-role strong {
+      color: #4d70a8;
+    }
+
+
+    /* =========================
+       오른쪽 콘텐츠 영역
+    ========================== */
+
+    .content-section {
+      padding: 65px 65px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      font-size: 14px;
+      font-weight: 700;
+      color: #617ca9;
+
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      border-radius: 10px;
+      background: #7a9ed4;
+    }
+
+    .main-title {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -2px;
+
+      color: #263b5c;
+
+      margin-bottom: 24px;
+    }
+
+    .main-title span {
+      background:
+        linear-gradient(
+          90deg,
+          #547db6,
+          #8069b5
+        );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .description {
+      max-width: 580px;
+
+      font-size: 16px;
+      line-height: 1.9;
+      color: #64748b;
+
+      margin-bottom: 36px;
+    }
+
+    .description strong {
+      color: #405d88;
+    }
+
+
+    /* =========================
+       메뉴
+    ========================== */
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+
+      margin-bottom: 34px;
+    }
+
+    .menu-button {
+      min-height: 72px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 18px 22px;
+
+      text-decoration: none;
+      color: #344866;
+
+      background: rgba(255, 255, 255, 0.72);
+
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+
+      box-shadow:
+        0 8px 20px rgba(70, 100, 150, 0.06);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+    }
+
+    .menu-button:hover {
+      transform: translateY(-4px);
+
+      background: rgba(255, 255, 255, 0.95);
+
+      box-shadow:
+        0 15px 30px rgba(70, 100, 150, 0.12);
+    }
+
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .menu-icon {
+      width: 38px;
+      height: 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 12px;
+
+      background: #edf3fc;
+      color: #5d7eaf;
+
+      font-size: 16px;
+    }
+
+    .menu-text {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .arrow {
+      color: #9aa9bd;
+      font-size: 13px;
+    }
+
+
+    /* =========================
+       소셜 아이콘
+    ========================== */
+
+    .social-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+
+      padding-top: 24px;
+
+      border-top: 1px solid rgba(100, 120, 150, 0.12);
+    }
+
+    .social-text {
+      font-size: 13px;
+      color: #8794a6;
+      margin-right: 5px;
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      color: #63738a;
+      background: rgba(255, 255, 255, 0.72);
+
+      text-decoration: none;
+
+      transition:
+        transform 0.25s ease,
+        color 0.25s ease,
+        background 0.25s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px);
+      color: #ffffff;
+      background: #6686b8;
+    }
+
+    .copyright {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #a0aaba;
+    }
+
+
+    /* =========================
+       태블릿
+    ========================== */
+
+    @media (max-width: 900px) {
+
+      .container {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+      }
+
+      .profile-section {
+        padding: 50px 30px 40px;
+      }
+
+      .profile-image {
+        width: 180px;
+        height: 180px;
+        font-size: 85px;
+      }
+
+      .content-section {
+        padding: 45px 40px 50px;
+      }
+    }
+
+
+    /* =========================
+       모바일
+    ========================== */
+
+    @media (max-width: 560px) {
+
+      .wrapper {
+        padding: 20px 14px;
+      }
+
+      .container {
+        border-radius: 24px;
+      }
+
+      .profile-section {
+        padding: 45px 20px 35px;
+      }
+
+      .profile-image {
+        width: 150px;
+        height: 150px;
+        font-size: 70px;
+        border-width: 6px;
+        margin-bottom: 20px;
+      }
+
+      .profile-name {
+        font-size: 25px;
+      }
+
+      .profile-role {
+        font-size: 14px;
+      }
+
+      .content-section {
+        padding: 38px 22px 35px;
+      }
+
+      .main-title {
+        font-size: 32px;
+        letter-spacing: -1.5px;
+      }
+
+      .description {
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .menu-button {
+        min-height: 64px;
+      }
+
+      .social-area {
+        flex-wrap: wrap;
+      }
+
+      .social-text {
+        width: 100%;
+        margin-bottom: 4px;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <main class="wrapper">
+
+    <div class="container">
+
+      <!-- =========================
+           왼쪽 프로필
+      ========================== -->
+
+      <section class="profile-section">
+
+        <!-- 교육 이모지 프로필 -->
+        <div class="profile-image" aria-label="선생님 프로필 이미지">
+          👩‍🏫
+        </div>
+
+        <div class="profile-label">
+          ELEMENTARY SCHOOL TEACHER
+        </div>
+
+        <h2 class="profile-name">
+          김보라 선생님
+        </h2>
+
+        <p class="profile-role">
+          현직 초등학교 교사<br>
+          <strong>SW · AI 교육</strong>을 함께 연구하고 실천합니다.
+        </p>
+
+      </section>
+
+
+      <!-- =========================
+           오른쪽 콘텐츠
+      ========================== -->
+
+      <section class="content-section">
+
+        <div class="eyebrow">
+          TEACH · CREATE · SHARE
+        </div>
+
+        <h1 class="main-title">
+          아이들의 배움에<br>
+          <span>디지털을 더합니다.</span>
+        </h1>
+
+        <p class="description">
+          안녕하세요. 저는 <strong>현직 초등학교 교사</strong>이자
+          SW·AI 교육을 연구하고 실천하는 선생님입니다.
+          <br><br>
+          교실에서 직접 경험한 수업과 아이들의 이야기를 기록하고,
+          재미있고 의미 있는 배움의 방법을 함께 나누고 있습니다.
+        </p>
+
+
+        <!-- 메뉴 -->
+        <nav class="menu-grid">
+
+          <a href="#" class="menu-button">
+            <div class="menu-left">
+              <div class="menu-icon">
+                <i class="fa-solid fa-house"></i>
+              </div>
+              <span class="menu-text">우리반 블로그</span>
+            </div>
+            <i class="fa-solid fa-arrow-right arrow"></i>
+          </a>
+
+
+          <a href="#" class="menu-button">
+            <div class="menu-left">
+              <div class="menu-icon">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+              <span class="menu-text">수업</span>
+            </div>
+            <i class="fa-solid fa-arrow-right arrow"></i>
+          </a>
+
+
+          <a href="#" class="menu-button">
+            <div class="menu-left">
+              <div class="menu-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <span class="menu-text">학급 프로젝트</span>
+            </div>
+            <i class="fa-solid fa-arrow-right arrow"></i>
+          </a>
+
+
+          <a href="mailto:teacher@example.com" class="menu-button">
+            <div class="menu-left">
+              <div class="menu-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <span class="menu-text">선생님께 문의</span>
+            </div>
+            <i class="fa-solid fa-arrow-right arrow"></i>
+          </a>
+
+        </nav>
+
+
+        <!-- 소셜 링크 -->
+        <div class="social-area">
+
+          <span class="social-text">
+            함께 소통해요
+          </span>
+
+          <!-- 실제 주소로 변경하세요 -->
+          <a href="#" class="social-link" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+
+          <a href="#" class="social-link" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+          <a href="#" class="social-link" aria-label="Blog">
+            <i class="fa-solid fa-blog"></i>
+          </a>
+
+          <a href="mailto:teacher@example.com"
+             class="social-link"
+             aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+
+        </div>
+
+        <p class="copyright">
+          © 2026 Teacher's Classroom. All rights reserved.
+        </p>
+
+      </section>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
